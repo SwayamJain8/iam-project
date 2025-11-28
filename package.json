@@ -1,0 +1,23 @@
+{
+    "name": "iam-project",
+    "version": "1.0.0",
+    "private": true,
+    "workspaces": [
+        "apps/*",
+        "services/*",
+        "shared"
+    ],
+    "scripts": {
+        "dev": "docker-compose up --build",
+        "start:keycloak": "docker-compose up keycloak",
+        "provision": "ts-node scripts/provision-user.ts",
+        "deprovision": "ts-node scripts/deprovision-user.ts",
+        "test:e2e": "playwright test"
+    },
+    "devDependencies": {
+        "ts-node": "^10.9.1",
+        "typescript": "^5.0.4",
+        "@types/node": "^18.15.11",
+        "axios": "^1.3.5"
+    }
+}
