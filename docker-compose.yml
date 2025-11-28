@@ -1,41 +1,10 @@
 services:
-  postgres:
-    image: postgres:15
-    environment:
-      POSTGRES_DB: keycloak
-      POSTGRES_USER: kc
-      POSTGRES_PASSWORD: kcpassword
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-    networks:
-      - iam-network
-    healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U kc" ]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
   keycloak:
-    image: quay.io/keycloak/keycloak:latest
-    environment:
-      KC_BOOTSTRAP_ADMIN_USERNAME: admin
-      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
-      KC_DB: postgres
-      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
-      KC_DB_USERNAME: kc
-      KC_DB_PASSWORD: kcpassword
-      KC_HOSTNAME: localhost
-      KC_HOSTNAME_STRICT: "false"
-      KC_HTTP_ENABLED: "true"
-      KC_HEALTH_ENABLED: "true"
-    command: start-dev --import-realm
-    volumes:
-      - ./keycloak/realms:/opt/keycloak/data/import
+    build:
+      context: ./my-keycloak-server
+      dockerfile: Dockerfile
     ports:
       - "8080:8080"
-    depends_on:
-      postgres:
-        condition: service_healthy
     networks:
       - iam-network
 
@@ -124,10 +93,6 @@ services:
       - keycloak
     networks:
       - iam-network
-
-volumes:
-  pgdata:
-
 
 networks:
   iam-network:
